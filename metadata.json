@@ -1,0 +1,9 @@
+{
+  "name": "Nexus Mind AI",
+  "description": "Autonomous High-Reasoning AI for OPPO Reno 5",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
