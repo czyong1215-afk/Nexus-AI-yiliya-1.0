@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <title>Nexus Mind AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --nexus-violet: #8b5cf6; }
+        body {
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+        .glass {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .stage-3d {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .entity-3d {
+            transform-style: preserve-3d;
+            animation: float3d 8s infinite ease-in-out;
+            will-change: transform;
+        }
+        @keyframes float3d {
+            0%, 100% { transform: translateZ(20px) rotateY(-8deg) rotateX(4deg) translateY(0); }
+            50% { transform: translateZ(50px) rotateY(8deg) rotateX(-4deg) translateY(-20px); }
+        }
+        .digital-aura { filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.6)); }
+        .scanline {
+            width: 100%; height: 3px;
+            background: linear-gradient(to bottom, transparent, var(--nexus-violet), transparent);
+            position: absolute; opacity: 0.3;
+            animation: scan 4s linear infinite; z-index: 10; pointer-events: none;
+        }
+        @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .ai-pulse { animation: pulse-glow 2s infinite alternate; }
+        @keyframes pulse-glow {
+          from { box-shadow: 0 0 20px rgba(139,92,246,0.2); }
+          to { box-shadow: 0 0 50px rgba(139,92,246,0.5); }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+</body>
+</html>
